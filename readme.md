@@ -209,3 +209,63 @@ CREATE INDEX idx_trades_symbol ON trades(symbol);
 CREATE INDEX idx_trades_trade_at ON trades(trade_at DESC);
 CREATE INDEX idx_account_snapshot_at ON account_snapshots(snapshot_at DESC);
 ```
+
+## Checklist
+
+### Setup
+
+- [ ] Choose hosting: local Docker vs. managed (Supabase / Railway / RDS / Neon)
+- [ ] Create `sparta` database and `iliad` role with least-privilege access
+- [ ] Store connection string in Cerberus (secret manager), not in code
+
+### Schema
+
+- [ ] Create `account_snapshots` table
+- [ ] Create `positions` table (current open positions)
+- [ ] Create `orders` table (full order lifecycle)
+- [ ] Create `trades` table (filled trade history, linked to orders)
+- [ ] Create `watchlist` table with tags and priority
+- [ ] Add `raw_data JSONB` column to orders and snapshots for broker audit trail
+
+### Indexes & Performance
+
+- [ ] Index orders by `symbol`, `status`, `submitted_at`
+- [ ] Index trades by `symbol`, `trade_at`
+- [ ] Index account_snapshots by `snapshot_at`
+- [ ] Evaluate partial indexes (e.g. active orders only) once volume is known
+
+### Migrations
+
+- [ ] Pick a migration tool (Flyway, golang-migrate, or Drizzle Kit)
+- [ ] Write V001 migration with full initial schema
+- [ ] Add migration step to CI/CD pipeline (Prometheus)
+
+### Connections
+
+- [ ] Connect Jason (Broker API) → Hestia → Sparta write path
+- [ ] Confirm Lachesis can query positions and account balance from Sparta
+- [ ] Confirm OMS (Loom of Fate) can read/write order status to Sparta
+
+### Caching (Patroclus / Redis)
+
+- [ ] Stand up Redis instance
+- [ ] Cache current positions with short TTL (~60s)
+- [ ] Cache account snapshot with short TTL (~30s)
+- [ ] Add cache invalidation on write from Hestia
+
+### Compliance
+
+- [ ] Confirm `trades` table satisfies audit requirements (Themis / Tartarus)
+- [ ] Set up row-level immutability or append-only policy for trades
+- [ ] Define data retention policy (how long to keep raw snapshots vs. summaries)
+
+### Backup
+
+- [ ] Connect Sparta → Persephone (Backup & Recovery)
+- [ ] Test restore from backup before going live
+
+### Testing
+
+- [ ] Seed test data for all tables
+- [ ] Write integration test: Jason fetches account → Hestia cleans → Sparta stores → Lachesis reads
+- [ ] Include Sparta in Dionysus E2E test suite
