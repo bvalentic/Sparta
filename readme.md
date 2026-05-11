@@ -18,6 +18,9 @@ docker run --name sparta \
 Test environment:
 
 - ???
+- Self-hosted storage...same as local?
+- Prod could be self-hosted or cloud
+- Beta should match prod
 
 ## Schema Design
 
