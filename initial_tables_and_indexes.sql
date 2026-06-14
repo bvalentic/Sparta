@@ -1,4 +1,4 @@
-
+-- run this script to generate the initial tables and indexes
 
 CREATE TABLE account_snapshots (
   id              SERIAL PRIMARY KEY,
