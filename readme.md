@@ -217,30 +217,30 @@ CREATE INDEX idx_account_snapshot_at ON account_snapshots(snapshot_at DESC);
 
 ### Setup
 
-- [ ] Choose hosting: local Docker vs. managed (Supabase / Railway / RDS / Neon)
-- [ ] Create `sparta` database and `iliad` role with least-privilege access
+- [x] Choose hosting: local Docker vs. managed (Supabase / Railway / RDS / Neon)
+- [x] Create `sparta` database and `iliad` role with least-privilege access
 - [ ] Store connection string in Cerberus (secret manager), not in code
 
 ### Schema
 
-- [ ] Create `account_snapshots` table
-- [ ] Create `positions` table (current open positions)
-- [ ] Create `orders` table (full order lifecycle)
-- [ ] Create `trades` table (filled trade history, linked to orders)
-- [ ] Create `watchlist` table with tags and priority
-- [ ] Add `raw_data JSONB` column to orders and snapshots for broker audit trail
+- [x] Create `account_snapshots` table
+- [x] Create `positions` table (current open positions)
+- [x] Create `orders` table (full order lifecycle)
+- [x] Create `trades` table (filled trade history, linked to orders)
+- [x] Create `watchlist` table with tags and priority
+- [x] Add `raw_data JSONB` column to orders and snapshots for broker audit trail
 
 ### Indexes & Performance
 
-- [ ] Index orders by `symbol`, `status`, `submitted_at`
-- [ ] Index trades by `symbol`, `trade_at`
-- [ ] Index account_snapshots by `snapshot_at`
-- [ ] Evaluate partial indexes (e.g. active orders only) once volume is known
+- [x] Index orders by `symbol`, `status`, `submitted_at`
+- [x] Index trades by `symbol`, `trade_at`
+- [x] Index account_snapshots by `snapshot_at`
+- [x] Evaluate partial indexes (e.g. active orders only) once volume is known
 
 ### Migrations
 
-- [ ] Pick a migration tool (Flyway, golang-migrate, or Drizzle Kit)
-- [ ] Write V001 migration with full initial schema
+- [x] Pick a migration tool (Flyway, golang-migrate, or Drizzle Kit)
+- [x] Write V001 migration with full initial schema
 - [ ] Add migration step to CI/CD pipeline (Prometheus)
 
 ### Connections

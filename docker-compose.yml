@@ -1,0 +1,14 @@
+services:
+  sparta:
+    image: postgres:16
+    container_name: sparta-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: iliad
+      POSTGRES_PASSWORD: localpassword
+      POSTGRES_DB: sparta
+    ports:
+      - "5432:5432"
+    volumes:
+      - /etc/iliad-storage/jason-local:/var/lib/postgresql/data
+      
